@@ -4,6 +4,13 @@ on:
   push:
     branches: [main]
   pull_request:
+    paths-ignore:
+      - ".github/**"
+      - ".githooks/**"
+      - "README.md"
+      - "LICENSE"
+      - "justfile"
+      - ".gitignore"
   workflow_dispatch:
 
 permissions:
@@ -35,9 +42,11 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
             accept-flake-config = true
+            extra-substituters = https://lovc21.cachix.org https://nix-community.cachix.org https://hyprland.cachix.org https://nixpkgs-unfree.cachix.org
+            extra-trusted-public-keys = lovc21.cachix.org-1:RDw/B/PYK6/d7Vwr6Bu4il5w5XhPlCrflMvsTIgHQEI= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc= nixpkgs-unfree.cachix.org-1:hqvoInulhbV4nJ9yJOEr+4wxhDV4xq2d1DK7S6Nj6rs=
 
       - name: Setup Cachix
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: cachix/cachix-action@5f2d7c5294214f71b873db4b969586b980625e71 # v17
         with:
           name: lovc21
