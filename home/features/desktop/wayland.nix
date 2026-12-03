@@ -85,7 +85,7 @@ in
             border-radius: 10px;
         }
 
-        #custom-language,
+        #language,
         #custom-updates,
         #custom-caffeine,
         #custom-weather,
@@ -225,7 +225,7 @@ in
             animation-direction: alternate;
         }
 
-        #custom-language {
+        #language {
             color: @pink;
             border-radius: 10px;
             margin-right: 5px;
@@ -263,7 +263,7 @@ in
             "custom/spotify"
           ];
           modules-center = [
-            "custom/language"
+            "hyprland/language"
             "clock"
           ];
           modules-right = [
@@ -330,19 +330,14 @@ in
             on-click-right = "spotify";
           };
 
-          "custom/language" = {
-            exec = "${pkgs.writeShellScript "waybar-language" ''
-              layout=$(${pkgs.hyprland}/bin/hyprctl -j devices \
-                | ${pkgs.jq}/bin/jq -r '.keyboards[] | select(.main==true) | .active_keymap')
-              case "$layout" in
-                *Sloven*) echo "SI" ;;
-                *English*) echo "EN" ;;
-                *) echo "''${layout:0:2}" ;;
-              esac
+          "hyprland/language" = {
+            format = "󰌌 <span text_transform='uppercase'>{short}</span>";
+            keyboard-name = "keyd-virtual-keyboard";
+            tooltip-format = "{long}";
+            on-click = "${pkgs.writeShellScript "toggle-layout" ''
+              i=$(hyprctl -j devices | ${pkgs.jq}/bin/jq '.keyboards[] | select(.main==true) | .active_layout_index')
+              hyprctl switchxkblayout all $(( 1 - i ))
             ''}";
-            interval = 60;
-            signal = 8;
-            on-click = "hyprctl switchxkblayout all next && pkill -RTMIN+8 waybar";
           };
 
           "custom/weather" = {

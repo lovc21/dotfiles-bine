@@ -42,10 +42,10 @@ in
           "eDP-1, 2880x1920@120, 0x0, 2"
 
           # Dell 4K - 3840x2160 @ 60Hz (center, to the right of laptop)
-          "DP-1, 3840x2160@60, 1440x0, 1"
+          "desc:Dell Inc. DELL SE3223Q 9ZHSKK3, 3840x2160@60, 1440x0, 1"
 
           # Dell 1080p - rotated left (portrait), to the right of 4K
-          "DP-2, 1920x1080@100, 5280x0, 1, transform, 3"
+          "desc:Dell Inc. DELL P2425H 2XXWX34, 1920x1080@100, 5280x0, 1, transform, 3"
 
           ", preferred, auto, 1"
         ];
@@ -235,14 +235,14 @@ in
 
         workspace = [
           "1, monitor:eDP-1, default:true"
-          "2, monitor:DP-1, default:true"
-          "3, monitor:DP-2, default:true"
+          "2, monitor:desc:Dell Inc. DELL SE3223Q 9ZHSKK3, default:true"
+          "3, monitor:desc:Dell Inc. DELL P2425H 2XXWX34, default:true"
           "4, monitor:eDP-1"
-          "5, monitor:DP-1"
-          "6, monitor:DP-2"
+          "5, monitor:desc:Dell Inc. DELL SE3223Q 9ZHSKK3"
+          "6, monitor:desc:Dell Inc. DELL P2425H 2XXWX34"
           "7, monitor:eDP-1"
-          "8, monitor:DP-1"
-          "9, monitor:DP-2"
+          "8, monitor:desc:Dell Inc. DELL SE3223Q 9ZHSKK3"
+          "9, monitor:desc:Dell Inc. DELL P2425H 2XXWX34"
         ];
       };
     };
