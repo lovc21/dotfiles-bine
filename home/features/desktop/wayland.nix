@@ -379,8 +379,9 @@ in
           };
 
           temperature = {
-            thermal-zone = 0;
-            critical-threshold = 80;
+            hwmon-path-abs = "/sys/devices/pci0000:00/0000:00:18.3/hwmon";
+            input-filename = "temp1_input";
+            critical-threshold = 90;
             format = " {temperatureC}°C";
             format-critical = " {temperatureC}°C";
             interval = 5;

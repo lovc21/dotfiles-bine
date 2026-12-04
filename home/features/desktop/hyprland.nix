@@ -70,6 +70,7 @@ in
           gaps_out = 10;
           border_size = 2;
           layout = "dwindle";
+          allow_tearing = true;
         };
 
         decoration = {
@@ -227,6 +228,9 @@ in
           "match:class ^(steam)$, match:title ^()$, min_size 1 1"
           "match:class ^(steam)$, tile on"
           "match:class ^(steam)$, fullscreen on"
+          "match:class ^(cs2)$, workspace 5"
+          "match:class ^(cs2)$, fullscreen on"
+          "match:class ^(cs2)$, immediate on"
           "match:title ^(Picture-in-Picture)$, float on"
           "match:title ^(Picture-in-Picture)$, pin on"
           "match:title ^(Picture-in-Picture)$, move 75% 75%"

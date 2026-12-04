@@ -41,11 +41,11 @@
   "power": {
     "ac": {
       "epp_preference": {
-        "enabled": true,
+        "enabled": false,
         "value": "performance"
       },
       "governor": {
-        "enabled": true,
+        "enabled": false,
         "value": "performance"
       },
       "min_freq_mhz": {

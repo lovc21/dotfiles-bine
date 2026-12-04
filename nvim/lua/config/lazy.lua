@@ -167,6 +167,7 @@ require("lazy").setup({
           "css-lsp",
           "tailwindcss-language-server",
           "terraform-ls",
+          "tsc",
         },
       },
       dependencies = {
@@ -200,6 +201,20 @@ require("lazy").setup({
             },
           },
           terraformls = {},
+          tsgo = {
+            mason = false,
+            cmd = function(dispatchers, config)
+              local root = (config or {}).root_dir
+              local bin = vim.fn.stdpath("data") .. "/mason/bin/tsc"
+              if root then
+                local ok, pkg = pcall(vim.fn.json_decode, vim.fn.readfile(root .. "/node_modules/typescript/package.json"))
+                if ok and pkg.version and tonumber(pkg.version:match("^%d+")) >= 7 then
+                  bin = root .. "/node_modules/.bin/tsc"
+                end
+              end
+              return vim.lsp.rpc.start({ bin, "--lsp", "--stdio" }, dispatchers)
+            end,
+          },
           vtsls = {
             settings = {
               typescript = {

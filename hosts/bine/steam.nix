@@ -18,7 +18,18 @@ in
       localNetworkGameTransfers.openFirewall = cfg.openLanPorts;
       dedicatedServer.openFirewall = cfg.openLanPorts;
       gamescopeSession.enable = true;
+      extraCompatPackages = [ pkgs.proton-ge-bin ];
     };
+
+    services.scx-loader = {
+      enable = true;
+      config.default_sched = "scx_lavd";
+    };
+
+    boot.kernelModules = [ "ntsync" ];
+    services.udev.extraRules = ''
+      KERNEL=="ntsync", MODE="0660", TAG+="uaccess"
+    '';
 
     programs.gamemode = {
       enable = true;

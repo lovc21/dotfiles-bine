@@ -10,6 +10,7 @@
   # then restart the service. UI edits get reverted on the next rebuild.
   services.framework-control.enable = true;
   environment.etc."framework-control/config.json".source = ./framework-control-config.json;
+  systemd.services.framework-control.restartTriggers = [ ./framework-control-config.json ];
 
   # Fingerprint Reader
   services.fprintd.enable = true;
