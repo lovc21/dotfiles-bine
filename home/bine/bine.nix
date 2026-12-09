@@ -165,6 +165,10 @@
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";
     };
+    "org/gnome/nautilus/preferences" = {
+      default-sort-order = "mtime";
+      default-sort-in-reverse-order = true;
+    };
   };
 
   # random packages go here
