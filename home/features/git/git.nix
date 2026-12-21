@@ -65,7 +65,10 @@ in
       settings = {
         "github.com" = {
           user = "git";
-          identityFile = "~/.ssh/id_ed25519_sk_rk";
+          identityFile = [
+            "~/.ssh/id_ed25519_sk_rk"
+            "~/.ssh/id_ed25519_secondary_sk"
+          ];
           identitiesOnly = true;
           proxyCommand = "sh -c 'nc -w 3 -z github.com 22 >/dev/null 2>&1 && exec nc %h 22 || exec nc ssh.github.com 443'";
         };
@@ -77,7 +80,10 @@ in
         };
         "gitlab.com" = {
           user = "git";
-          identityFile = "~/.ssh/id_ed25519_sk_rk";
+          identityFile = [
+            "~/.ssh/id_ed25519_sk_rk"
+            "~/.ssh/id_ed25519_secondary_sk"
+          ];
           identitiesOnly = true;
         };
         "git.int.sunesis.si" = {

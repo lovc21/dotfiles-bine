@@ -41,6 +41,7 @@ in
       bitwise
       visidata
       libsecret
+      openssl
     ];
   };
 }
