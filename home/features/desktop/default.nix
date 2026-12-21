@@ -3,6 +3,7 @@
     ./fonts.nix
     ./hyprland.nix
     ./wayland.nix
+    ./waybar.nix
     ./hyprpaper.nix
     ./hyprlock.nix
     ./hypridle.nix

@@ -16,239 +16,174 @@ in
       enable = true;
       package = null;
       portalPackage = null;
-      configType = "hyprlang";
-      settings = {
-        xwayland = {
-          force_zero_scaling = true;
-        };
+      configType = "lua";
+      extraConfig = ''
+        local mainMod = "SUPER"
+        local dell4k = "desc:Dell Inc. DELL SE3223Q 9ZHSKK3"
+        local dellPortrait = "desc:Dell Inc. DELL P2425H 2XXWX34"
 
-        exec-once = [
-          "hyprpaper"
-          "hypridle"
-          "nm-applet --indicator"
-          "wl-paste -p -t text --watch clipman store -P --histpath=\"~/.local/share/clipman-primary.json\""
-        ];
+        hl.monitor({ output = "eDP-1", mode = "2880x1920@120", position = "0x0", scale = 2 })
+        hl.monitor({ output = dell4k, mode = "3840x2160@60", position = "1440x0", scale = 1 })
+        hl.monitor({ output = dellPortrait, mode = "1920x1080@100", position = "5280x0", scale = 1, transform = 3 })
+        hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
-        env = [
-          "GTK_THEME,Tokyonight-Dark"
-        ];
+        hl.env("GTK_THEME", "Tokyonight-Dark")
 
-        gesture = [
-          "3, horizontal, workspace"
-        ];
+        hl.on("hyprland.start", function()
+          hl.exec_cmd("hyprpaper")
+          hl.exec_cmd("hypridle")
+          hl.exec_cmd("nm-applet --indicator")
+          hl.exec_cmd([[wl-paste -p -t text --watch clipman store -P --histpath="~/.local/share/clipman-primary.json"]])
+        end)
 
-        monitor = [
-          # Laptop - 2880x1920 @ 120Hz, scale 2 (left)
-          "eDP-1, 2880x1920@120, 0x0, 2"
+        hl.config({
+          xwayland = {
+            force_zero_scaling = true,
+          },
+          input = {
+            kb_layout = "us,si",
+            kb_variant = "",
+            kb_model = "",
+            kb_rules = "",
+            kb_options = "grp:alt_shift_toggle",
+            follow_mouse = 1,
+            sensitivity = 0,
+            touchpad = {
+              natural_scroll = true,
+            },
+          },
+          general = {
+            gaps_in = 5,
+            gaps_out = 10,
+            border_size = 2,
+            layout = "dwindle",
+            allow_tearing = true,
+          },
+          decoration = {
+            rounding = 10,
+            active_opacity = 0.95,
+            inactive_opacity = 0.85,
+            blur = {
+              enabled = true,
+              size = 5,
+              passes = 3,
+              new_optimizations = true,
+            },
+            shadow = {
+              enabled = true,
+              range = 60,
+              offset = "1 2",
+              render_power = 3,
+              scale = 0.97,
+            },
+          },
+          animations = {
+            enabled = true,
+          },
+          dwindle = {
+            preserve_split = true,
+          },
+        })
 
-          # Dell 4K - 3840x2160 @ 60Hz (center, to the right of laptop)
-          "desc:Dell Inc. DELL SE3223Q 9ZHSKK3, 3840x2160@60, 1440x0, 1"
+        hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
-          # Dell 1080p - rotated left (portrait), to the right of 4K
-          "desc:Dell Inc. DELL P2425H 2XXWX34, 1920x1080@100, 5280x0, 1, transform, 3"
+        hl.curve("myBezier", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
+        hl.curve("linear", { type = "bezier", points = { { 0.0, 0.0 }, { 1.0, 1.0 } } })
+        hl.animation({ leaf = "windows", enabled = true, speed = 7, bezier = "myBezier" })
+        hl.animation({ leaf = "windowsOut", enabled = true, speed = 7, bezier = "default", style = "popin 80%" })
+        hl.animation({ leaf = "border", enabled = true, speed = 10, bezier = "default" })
+        hl.animation({ leaf = "borderangle", enabled = true, speed = 8, bezier = "default" })
+        hl.animation({ leaf = "fade", enabled = true, speed = 7, bezier = "default" })
+        hl.animation({ leaf = "workspaces", enabled = true, speed = 6, bezier = "default" })
 
-          ", preferred, auto, 1"
-        ];
+        local function exec(keys, cmd)
+          hl.bind(keys, hl.dsp.exec_cmd(cmd))
+        end
 
-        input = {
-          kb_layout = "us,si";
-          kb_variant = "";
-          kb_model = "";
-          kb_rules = "";
-          kb_options = "grp:alt_shift_toggle"; # Caps Lock -> herdr leader
-          follow_mouse = 1;
+        exec(mainMod .. " + return", "ghostty")
+        exec(mainMod .. " + t", "ghostty")
+        exec(mainMod .. " + o", "nautilus")
+        exec(mainMod .. " + b", "firefox")
+        exec(mainMod .. " + N", "networkmanager_dmenu")
+        exec(mainMod .. " + Escape", "wlogout -p layer-shell")
+        exec(mainMod .. " + D", "wofi --show drun --allow-images")
+        exec(mainMod .. " + R", "wofi --show run")
+        exec(mainMod .. " + SHIFT + L", "loginctl lock-session")
+        exec("Print", [[f="$HOME/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png"; grim -g "$(slurp)" "$f" && wl-copy < "$f"]])
+        exec(mainMod .. " + Print", [[f="$HOME/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png"; grim "$f" && wl-copy < "$f"]])
 
-          touchpad = {
-            natural_scroll = true;
-          };
+        hl.bind(mainMod .. " + q", hl.dsp.window.close())
+        hl.bind(mainMod .. " + M", hl.dsp.exit())
+        hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
+        hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+        hl.bind(mainMod .. " + Space", hl.dsp.window.float({ action = "toggle" }))
+        hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
+        hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 
-          sensitivity = 0;
-        };
+        for key, dir in pairs({ left = "left", right = "right", up = "up", down = "down", h = "left", l = "right", k = "up", j = "down" }) do
+          hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ direction = dir }))
+        end
 
-        general = {
-          gaps_in = 5;
-          gaps_out = 10;
-          border_size = 2;
-          layout = "dwindle";
-          allow_tearing = true;
-        };
+        for i = 1, 10 do
+          local key = i % 10
+          hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+          hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+        end
 
-        decoration = {
-          rounding = 10;
-          blur = {
-            enabled = true;
-            size = 5;
-            passes = 3;
-            new_optimizations = true;
-          };
-          active_opacity = 0.95;
-          inactive_opacity = 0.85;
-          shadow = {
-            enabled = true;
-            range = 60;
-            offset = "1 2";
-            render_power = 3;
-            scale = 0.97;
-          };
-        };
+        hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+        hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+        hl.bind("CTRL + ALT + left", hl.dsp.focus({ workspace = "m-1" }))
+        hl.bind("CTRL + ALT + right", hl.dsp.focus({ workspace = "m+1" }))
 
-        animations = {
-          enabled = true;
-          bezier = [
-            "myBezier, 0.05, 0.9, 0.1, 1.05"
-            "linear, 0.0, 0.0, 1.0, 1.0"
-          ];
-          animation = [
-            "windows, 1, 7, myBezier"
-            "windowsOut, 1, 7, default, popin 80%"
-            "border, 1, 10, default"
-            "borderangle, 1, 8, default"
-            "fade, 1, 7, default"
-            "workspaces, 1, 6, default"
-          ];
-        };
+        hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+        hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
-        dwindle = {
-          preserve_split = true;
-        };
+        hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+        hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })
+        hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl s 5%+"), { locked = true, repeating = true })
+        hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl s 5%-"), { locked = true, repeating = true })
+        hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
+        hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
 
-        master = { };
+        local function rule(match, props)
+          props.match = match
+          hl.window_rule(props)
+        end
 
-        "$mainMod" = "SUPER";
+        for _, class in ipairs({ "file_progress", "confirm", "dialog", "download", "notification", "error", "splash", "confirmreset", "Lxappearance", "wofi", "dunst", "viewnior", "feh", "pavucontrol-qt", "pavucontrol", "file-roller" }) do
+          rule({ class = "(" .. class .. ")" }, { float = true })
+        end
+        for _, title in ipairs({ "Open File", "branchdialog", "wlogout", "Media viewer", "Volume Control", "Picture-in-Picture" }) do
+          rule({ title = "(" .. title .. ")" }, { float = true })
+        end
 
-        bind = [
-          "$mainMod, return, exec, ghostty"
-          "$mainMod, t, exec, ghostty"
-          "$mainMod, o, exec, nautilus"
-          "$mainMod, b, exec, firefox"
-          "$mainMod, N, exec, networkmanager_dmenu"
-          "$mainMod, Escape, exec, wlogout -p layer-shell"
-          "$mainMod, q, killactive"
-          "$mainMod, M, exit"
-          "$mainMod, F, fullscreen"
-          "$mainMod, V, togglefloating"
-          "$mainMod, Space, togglefloating"
-          "$mainMod, P, pseudo"
-          "$mainMod, J, layoutmsg, togglesplit"
-          "$mainMod, D, exec, wofi --show drun --allow-images"
-          "$mainMod, R, exec, wofi --show run"
-          ", Print, exec, f=\"$HOME/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png\"; grim -g \"$(slurp)\" \"$f\" && wl-copy < \"$f\""
-          "$mainMod, Print, exec, f=\"$HOME/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png\"; grim \"$f\" && wl-copy < \"$f\""
-          "$mainMod, left, movefocus, l"
-          "$mainMod, right, movefocus, r"
-          "$mainMod, up, movefocus, u"
-          "$mainMod, down, movefocus, d"
-          "$mainMod, h, movefocus, l"
-          "$mainMod, l, movefocus, r"
-          "$mainMod, k, movefocus, u"
-          "$mainMod, j, movefocus, d"
-          "$mainMod, 1, workspace, 1"
-          "$mainMod, 2, workspace, 2"
-          "$mainMod, 3, workspace, 3"
-          "$mainMod, 4, workspace, 4"
-          "$mainMod, 5, workspace, 5"
-          "$mainMod, 6, workspace, 6"
-          "$mainMod, 7, workspace, 7"
-          "$mainMod, 8, workspace, 8"
-          "$mainMod, 9, workspace, 9"
-          "$mainMod, 0, workspace, 10"
-          "$mainMod SHIFT, 1, movetoworkspace, 1"
-          "$mainMod SHIFT, 2, movetoworkspace, 2"
-          "$mainMod SHIFT, 3, movetoworkspace, 3"
-          "$mainMod SHIFT, 4, movetoworkspace, 4"
-          "$mainMod SHIFT, 5, movetoworkspace, 5"
-          "$mainMod SHIFT, 6, movetoworkspace, 6"
-          "$mainMod SHIFT, 7, movetoworkspace, 7"
-          "$mainMod SHIFT, 8, movetoworkspace, 8"
-          "$mainMod SHIFT, 9, movetoworkspace, 9"
-          "$mainMod SHIFT, 0, movetoworkspace, 10"
-          "$mainMod, mouse_down, workspace, e+1"
-          "$mainMod, mouse_up, workspace, e-1"
-          "$mainMod SHIFT, L, exec, loginctl lock-session"
-          "CTRL ALT, left, workspace, m-1"
-          "CTRL ALT, right, workspace, m+1"
-        ];
+        rule({ class = "(wofi)" }, { animation = "none" })
+        rule({ class = "(wlogout)" }, { fullscreen = true })
+        rule({ title = "(wlogout)" }, { fullscreen = true })
+        rule({ class = "(mpv)" }, { idle_inhibit = "focus" })
+        rule({ class = "(firefox)" }, { idle_inhibit = "fullscreen" })
+        rule({ title = "(Volume Control)" }, { size = "800 600", move = "75 44%" })
+        rule({ class = "(firefox)" }, { workspace = "2", opacity = "1.0" })
+        rule({ class = "(brave-browser)" }, { workspace = "2", opacity = "1.0" })
+        rule({ class = "(Slack)" }, { workspace = "3" })
+        rule({ class = "(discord)" }, { workspace = "4" })
+        rule({ class = "(spotify)" }, { workspace = "5" })
+        rule({ class = "^(libreoffice.*|soffice)$" }, { opacity = "1.0" })
+        rule({ class = "^(steam)$", title = "^()$" }, { stay_focused = true, min_size = "1 1" })
+        rule({ class = "^(steam)$" }, { tile = true, fullscreen = true })
+        rule({ class = "^(cs2)$" }, { workspace = "5", fullscreen = true, immediate = true })
+        rule({ title = "^(Picture-in-Picture)$" }, { float = true, pin = true, move = "75% 75%", size = "25% 25%" })
 
-        bindm = [
-          "$mainMod, mouse:272, movewindow"
-          "$mainMod, mouse:273, resizewindow"
-        ];
-
-        bindel = [
-          ", XF86AudioRaiseVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
-          ", XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-          ", XF86MonBrightnessUp, exec, brightnessctl s 5%+"
-          ", XF86MonBrightnessDown, exec, brightnessctl s 5%-"
-        ];
-
-        bindl = [
-          ", XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-          ", XF86AudioMicMute, exec, wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-        ];
-
-        windowrule = [
-          "match:class (file_progress), float on"
-          "match:class (confirm), float on"
-          "match:class (dialog), float on"
-          "match:class (download), float on"
-          "match:class (notification), float on"
-          "match:class (error), float on"
-          "match:class (splash), float on"
-          "match:class (confirmreset), float on"
-          "match:title (Open File), float on"
-          "match:title (branchdialog), float on"
-          "match:class (Lxappearance), float on"
-          "match:class (wofi), float on"
-          "match:class (dunst), float on"
-          "match:class (wofi), animation none"
-          "match:class (viewnior), float on"
-          "match:class (feh), float on"
-          "match:class (pavucontrol-qt), float on"
-          "match:class (pavucontrol), float on"
-          "match:class (file-roller), float on"
-          "match:class (wlogout), fullscreen on"
-          "match:title (wlogout), float on"
-          "match:title (wlogout), fullscreen on"
-          "match:class (mpv), idle_inhibit focus"
-          "match:class (firefox), idle_inhibit fullscreen"
-          "match:title (Media viewer), float on"
-          "match:title (Volume Control), float on"
-          "match:title (Picture-in-Picture), float on"
-          "match:title (Volume Control), size 800 600"
-          "match:title (Volume Control), move 75 44%"
-          "match:class (firefox), workspace 2"
-          "match:class (brave-browser), workspace 2"
-          "match:class (Slack), workspace 3"
-          "match:class (discord), workspace 4"
-          "match:class (spotify), workspace 5"
-          "match:class (firefox), opacity 1.0"
-          "match:class (brave-browser), opacity 1.0"
-          "match:class ^(libreoffice.*|soffice)$, opacity 1.0"
-          "match:class ^(steam)$, match:title ^()$, stay_focused on"
-          "match:class ^(steam)$, match:title ^()$, min_size 1 1"
-          "match:class ^(steam)$, tile on"
-          "match:class ^(steam)$, fullscreen on"
-          "match:class ^(cs2)$, workspace 5"
-          "match:class ^(cs2)$, fullscreen on"
-          "match:class ^(cs2)$, immediate on"
-          "match:title ^(Picture-in-Picture)$, float on"
-          "match:title ^(Picture-in-Picture)$, pin on"
-          "match:title ^(Picture-in-Picture)$, move 75% 75%"
-          "match:title ^(Picture-in-Picture)$, size 25% 25%"
-        ];
-
-        workspace = [
-          "1, monitor:eDP-1, default:true"
-          "2, monitor:desc:Dell Inc. DELL SE3223Q 9ZHSKK3, default:true"
-          "3, monitor:desc:Dell Inc. DELL P2425H 2XXWX34, default:true"
-          "4, monitor:eDP-1"
-          "5, monitor:desc:Dell Inc. DELL SE3223Q 9ZHSKK3"
-          "6, monitor:desc:Dell Inc. DELL P2425H 2XXWX34"
-          "7, monitor:eDP-1"
-          "8, monitor:desc:Dell Inc. DELL SE3223Q 9ZHSKK3"
-          "9, monitor:desc:Dell Inc. DELL P2425H 2XXWX34"
-        ];
-      };
+        hl.workspace_rule({ workspace = "1", monitor = "eDP-1", default = true })
+        hl.workspace_rule({ workspace = "2", monitor = dell4k, default = true })
+        hl.workspace_rule({ workspace = "3", monitor = dellPortrait, default = true })
+        hl.workspace_rule({ workspace = "4", monitor = "eDP-1" })
+        hl.workspace_rule({ workspace = "5", monitor = dell4k })
+        hl.workspace_rule({ workspace = "6", monitor = dellPortrait })
+        hl.workspace_rule({ workspace = "7", monitor = "eDP-1" })
+        hl.workspace_rule({ workspace = "8", monitor = dell4k })
+        hl.workspace_rule({ workspace = "9", monitor = dellPortrait })
+      '';
     };
 
     home.packages = with pkgs; [

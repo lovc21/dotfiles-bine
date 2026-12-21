@@ -98,6 +98,7 @@
     fonts.enable = true;
     hyprland.enable = true;
     wayland.enable = true;
+    waybar.enable = true;
     hyprpaper.enable = true;
     hyprlock.enable = true;
     hypridle.enable = true;
