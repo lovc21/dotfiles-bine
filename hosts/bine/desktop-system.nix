@@ -8,6 +8,8 @@
   services.xserver.excludePackages = [ pkgs.xterm ];
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
+  services.orca.enable = false;
+  services.speechd.enable = false;
   environment.gnome.excludePackages = with pkgs; [
     gnome-console
     gnome-music
@@ -43,16 +45,17 @@
 
       noto-fonts
       noto-fonts-cjk-sans
+      noto-fonts-cjk-serif
       noto-fonts-color-emoji
     ];
 
     fontconfig.defaultFonts = {
       serif = [
-        "Source Han Serif SC"
+        "Noto Serif CJK SC"
         "Noto Color Emoji"
       ];
       sansSerif = [
-        "Source Han Sans SC"
+        "Noto Sans CJK SC"
         "Noto Color Emoji"
       ];
       monospace = [

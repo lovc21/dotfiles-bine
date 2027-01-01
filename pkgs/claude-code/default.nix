@@ -5,9 +5,9 @@
 }:
 
 claude-code.overrideAttrs (_: rec {
-  version = "2.1.322";
+  version = "2.1.355";
   src = fetchurl {
     url = "https://downloads.claude.ai/claude-code-releases/${version}/linux-x64/claude.zst";
-    hash = "sha256-m7dVi9mSykV+ZFi/FoZXL3oxVrgzHdhEM5Hb/lkMHu0=";
+    hash = "sha256-4OTGLF2cmua4xmEEqz3tyonYtwL93SGiGaROSlehhCY=";
   };
 })

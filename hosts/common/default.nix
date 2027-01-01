@@ -1,7 +1,6 @@
 # Common configuration for all hosts
 {
   pkgs,
-  lib,
   inputs,
   outputs,
   ...
@@ -14,6 +13,7 @@
   ];
 
   home-manager = {
+    useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs outputs; };
     backupFileExtension = "backup";
@@ -51,6 +51,7 @@
         "flakes"
       ];
       accept-flake-config = false;
+      warn-dirty = false;
       # Auto-optimize when building
       auto-optimise-store = true;
       trusted-users = [
@@ -93,9 +94,7 @@
       automatic = true;
       dates = [ "weekly" ];
     };
-    registry = (lib.mapAttrs (_: flake: { inherit flake; })) (
-      (lib.filterAttrs (_: lib.isType "flake")) inputs
-    );
+    registry.nixpkgs.flake = inputs.nixpkgs;
     nixPath = [ "/etc/nix/path" ];
   };
   # Limit boot menu entries

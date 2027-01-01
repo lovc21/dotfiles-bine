@@ -21,8 +21,8 @@ let
     "hyprland/workspaces" = {
       on-click = "activate";
       format = " {name} ";
-      on-scroll-up = "hyprctl dispatch workspace e+1";
-      on-scroll-down = "hyprctl dispatch workspace e-1";
+      on-scroll-up = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'";
+      on-scroll-down = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'";
       persistent-workspaces = {
         "1" = [ ];
         "2" = [ ];
@@ -218,7 +218,10 @@ in
   config = lib.mkIf cfg.enable {
     programs.waybar = {
       enable = true;
-      systemd.enable = true;
+      systemd = {
+        enable = true;
+        targets = [ "hyprland-session.target" ];
+      };
       style = ''
         @define-color background #1a1b26;
         @define-color background-alt #24283b;

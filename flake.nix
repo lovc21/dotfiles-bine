@@ -66,7 +66,6 @@
   outputs =
     {
       self,
-      home-manager,
       nixpkgs,
       ...
     }@inputs:
@@ -118,13 +117,6 @@
             inputs.nixos-hardware.nixosModules.framework-amd-ai-300-series
             # inputs.disko.nixosModules.disko
           ];
-        };
-      };
-      homeConfigurations = {
-        "bine" = home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages."x86_64-linux";
-          extraSpecialArgs = { inherit inputs outputs; };
-          modules = [ ./home/bine/bine.nix ];
         };
       };
     };

@@ -33,6 +33,7 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+  networking.modemmanager.enable = false;
 
   networking.firewall = {
     enable = true;

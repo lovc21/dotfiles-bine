@@ -18,6 +18,7 @@ in
     # so let Stylix handle the base16 colors in other apps only.
     # mkForce beats the default `true` set by stylix's hyprland module.
     stylix.targets.hyprpaper.enable = mkForce false;
+    services.hyprpaper.enable = mkForce false;
 
     home.packages = with pkgs; [
       hyprpaper
@@ -25,19 +26,15 @@ in
 
     home.file."Pictures/wallpapers/.keep".text = "";
 
-    xdg.configFile."hypr/hyprpaper.conf".text =
-      let
-        wp = "${config.home.homeDirectory}/Pictures/wallpapers/b-180.jpg";
-      in
-      ''
-        splash = false
-        ipc = on
+    xdg.configFile."hypr/hyprpaper.conf".text = ''
+      splash = false
+      ipc = on
 
-        wallpaper {
-            monitor = *
-            path = ${wp}
-            fit_mode = cover
-        }
-      '';
+      wallpaper {
+          monitor = *
+          path = ${config.stylix.image}
+          fit_mode = cover
+      }
+    '';
   };
 }

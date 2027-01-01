@@ -118,7 +118,7 @@ in
         hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
         hl.bind(mainMod .. " + Space", hl.dsp.window.float({ action = "toggle" }))
         hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-        hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
+        hl.bind(mainMod .. " + S", hl.dsp.layout("togglesplit"))
 
         for key, dir in pairs({ left = "left", right = "right", up = "up", down = "down", h = "left", l = "right", k = "up", j = "down" }) do
           hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ direction = dir }))
